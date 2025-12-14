@@ -7,7 +7,11 @@
 
 输入：
 * 所有diff： 在pr_comments.json中，["sentry"]["Optimize spans buffer insertion..."]["comments"][diff]
-* 完整上下文：在pr_comments.json中，["sentry"]["Optimize spans buffer insertion..."]["all_commits"]， 拿到commit后，自己git checkout到相应版本的代码，提取仓库级上下文
+* 获得完整上下文具体方法：
+观察https://github.com/ai-code-review-evaluation/sentry-cursor/pull/2可知，未引入bug的分支为performance-optimization-baseline， 引入bug的分支为performance-enhancement-complete，本次pr为...complete合并入...baseline的操作。因此：
+* 下载官方fork并制定做的实验repo： git clone https://github.com/ai-code-review-evaluation/sentry-cursor.git
+* 获得未引入bug前仓库：git checkout performance-optimization-baseline
+* 获得引入bug后仓库：git checkout  performance-enhancement-complete
 
 输出： 
 两个要点：缺陷代码位置找对，文字评论指明错误
