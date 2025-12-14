@@ -1,0 +1,202 @@
+{
+    "sentry1": {
+      "root_cause": "代码尝试导入项目中不存在的 `OptimizedCursorPaginator` 类，将导致 ImportError。",
+      "category": "静态缺陷"
+    },
+    "sentry2": {
+      "root_cause": "分页器向不支持负索引切片的 Django QuerySet 传递了负偏移量，导致运行时错误。",
+      "category": "逻辑缺陷"
+    },
+    "sentry3": {
+      "root_cause": "使用真值判断检查浮点数采样率，导致合法的 `0.0` 采样率被错误地视为 False。",
+      "category": "逻辑缺陷"
+    },
+    "sentry4": {
+      "root_cause": "在访问集成对象的 metadata 时未检查 `sender` 键是否存在，导致旧数据触发 KeyError。",
+      "category": "逻辑缺陷"
+    },
+    "sentry5": {
+      "root_cause": "从 `validated_data` 字典中获取数据时使用了错误的键名 `detector_type` 而非 `type`。",
+      "category": "逻辑缺陷"
+    },
+    "sentry6": {
+      "root_cause": "埋点代码中对同一个标签值使用了不一致的键名（`shard` 与 `shards`），影响监控数据聚合。",
+      "category": "静态缺陷"
+    },
+    "sentry7": {
+      "root_cause": "Dataclass 的字段默认值使用了函数调用 `timezone.now()`，导致所有实例共享类定义时的固定时间戳。",
+      "category": "逻辑缺陷"
+    },
+    "sentry8": {
+      "root_cause": "构建上下文时引用了原始对象属性而非处理后的局部变量，导致配置转换逻辑失效。",
+      "category": "逻辑缺陷"
+    },
+    "sentry9": {
+      "root_cause": "代码尝试捕获标准库 `queue` 模块中不存在的 `ShutDown` 异常，将导致运行时 AttributeError。",
+      "category": "静态缺陷"
+    },
+    "sentry10": {
+      "root_cause": "子类继承了抽象基类但未实现任何必须的抽象方法，实例化时将引发 TypeError。",
+      "category": "静态缺陷"
+    },
+    "cal.com1": {
+      "root_cause": "在 `forEach` 循环中使用 async 回调导致 Promise 未被等待，产生竞态条件和未处理的异常。",
+      "category": "逻辑缺陷"
+    },
+    "cal.com2": {
+      "root_cause": "在 API 响应中明文返回备用码且验证时使用非恒定时间比较，存在敏感信息泄露和时序攻击风险。",
+      "category": "安全漏洞"
+    },
+    "cal.com3": {
+      "root_cause": "在未检查数组长度的情况下直接解构访问数组元素，当数组为空时导致属性读取错误。",
+      "category": "逻辑缺陷"
+    },
+    "cal.com4": {
+      "root_cause": "将授权和过滤条件重构为拼接的原始 SQL 片段，增加了 SQL 注入风险且破坏了类型安全。",
+      "category": "安全漏洞"
+    },
+    "cal.com5": {
+      "root_cause": "在循环中调用异步删除函数未进行 `await`，且 `immediateDelete` 模式下未清理数据库记录。",
+      "category": "逻辑缺陷"
+    },
+    "cal.com6": {
+      "root_cause": "时间范围计算错误地使用了起始时间变量来计算结束时间，导致可用性检查逻辑失效。",
+      "category": "逻辑缺陷"
+    },
+    "cal.com7": {
+      "root_cause": "使用普通的字符串比较操作符验证 Webhook 密钥，易受时序攻击影响。",
+      "category": "安全漏洞"
+    },
+    "cal.com8": {
+      "root_cause": "删除语句中的 `OR` 条件嵌套错误，导致重试次数超过限制的非 SMS 类型的提醒也被意外删除。",
+      "category": "逻辑缺陷"
+    },
+    "cal.com9": {
+      "root_cause": "黑名单检查时仅将黑名单转换为小写而未转换用户输入，导致大小写绕过漏洞。",
+      "category": "安全漏洞"
+    },
+    "cal.com10": {
+      "root_cause": "调用 `updateMany` 时传递了空对象，Prisma 优化机制跳过了更新操作导致 `updatedAt` 时间戳未刷新。",
+      "category": "逻辑缺陷"
+    },
+    "discourse1": {
+      "root_cause": "方法重定义使用了不同的参数签名，覆盖了原有的方法定义导致旧调用方式报错。",
+      "category": "逻辑缺陷"
+    },
+    "discourse2": {
+      "root_cause": "未对 `current_user` 和查询结果进行空值检查直接访问属性，导致匿名访问或数据缺失时崩溃。",
+      "category": "逻辑缺陷"
+    },
+    "discourse3": {
+      "root_cause": "查询方法 `should_block?` 中包含了修改数据库状态（保存记录）的副作用，违反了读写分离原则。",
+      "category": "逻辑缺陷"
+    },
+    "discourse4": {
+      "root_cause": "使用 `open-uri` 的 `open` 方法直接处理用户输入的 URL，存在服务端请求伪造 (SSRF) 漏洞。",
+      "category": "安全漏洞"
+    },
+    "discourse5": {
+      "root_cause": "在 Flexbox 容器的子元素上混合使用了 `float` 属性，导致布局渲染异常。",
+      "category": "静态缺陷"
+    },
+    "discourse6": {
+      "root_cause": "使用 `<<` 操作符直接修改字符串字面量，导致 FrozenError 或意外的副作用。",
+      "category": "逻辑缺陷"
+    },
+    "discourse7": {
+      "root_cause": "主题颜色转换函数错误地强制将浅色模式下的亮度设为 50%，破坏了原本的设计。",
+      "category": "静态缺陷"
+    },
+    "discourse8": {
+      "root_cause": "在控制器初始化完成前异步加载数据，导致模板渲染时的竞态条件和数据缺失。",
+      "category": "逻辑缺陷"
+    },
+    "discourse9": {
+      "root_cause": "使用非线程安全的 `||=` 操作符延迟初始化共享资源，多线程环境下存在竞态条件。",
+      "category": "逻辑缺陷"
+    },
+    "discourse10": {
+      "root_cause": "模型回调中的字符串替换操作未检查 `host` 属性是否为 nil，导致空指针异常。",
+      "category": "逻辑缺陷"
+    },
+    "grafana1": {
+      "root_cause": "设备数量检查和创建操作之间缺乏事务或锁机制，高并发下会导致设备数量突破限制。",
+      "category": "逻辑缺陷"
+    },
+    "grafana2": {
+      "root_cause": "权限检查逻辑仅信任缓存的允许结果而忽略缓存的拒绝结果，导致已被撤销的权限仍可生效。",
+      "category": "安全漏洞"
+    },
+    "grafana3": {
+      "root_cause": "中间件代码引用了未定义或未导入的端点常量，导致编译失败。",
+      "category": "静态缺陷"
+    },
+    "grafana4": {
+      "root_cause": "查询处理顺序错误导致模板变量被二次插值，存在注入风险且过滤逻辑失效。",
+      "category": "安全漏洞"
+    },
+    "grafana5": {
+      "root_cause": "React 列表组件缺失 `key` 属性，导致渲染性能问题和控制台警告。",
+      "category": "静态缺陷"
+    },
+    "grafana6": {
+      "root_cause": "错误处理逻辑中调用了错误的指标记录方法，导致存储层故障被错误归类为旧存储故障。",
+      "category": "逻辑缺陷"
+    },
+    "grafana7": {
+      "root_cause": "将常规的数据清理操作日志级别设为 Error，导致正常运行时产生大量错误日志。",
+      "category": "静态缺陷"
+    },
+    "grafana8": {
+      "root_cause": "双重检查锁定模式实现不完整，获取写锁后未再次检查缓存状态，导致重复加载资源。",
+      "category": "逻辑缺陷"
+    },
+    "grafana9": {
+      "root_cause": "函数逻辑错误，无论特性开关状态如何均无条件返回 false，导致功能无法启用。",
+      "category": "逻辑缺陷"
+    },
+    "grafana10": {
+      "root_cause": "锁的保护范围被缩小至仅包含缓存赋值，导致高开销的索引构建过程在并发下被重复执行。",
+      "category": "逻辑缺陷"
+    },
+    "keycloak1": {
+      "root_cause": "调用 `isConditionalPasskeysEnabled` 方法时遗漏了必须的 `UserModel` 参数，导致编译错误。",
+      "category": "静态缺陷"
+    },
+    "keycloak2": {
+      "root_cause": "在提供者实现中调用了自身接口而非代理对象，导致无限递归和栈溢出。",
+      "category": "逻辑缺陷"
+    },
+    "keycloak3": {
+      "root_cause": "加密提供者方法错误地返回了默认的 KeyStore 提供者而非预期的 BouncyCastle 提供者。",
+      "category": "逻辑缺陷"
+    },
+    "keycloak4": {
+      "root_cause": "使用了错误的方法来处理进程退出码。",
+      "category": "逻辑缺陷"
+    },
+    "keycloak5": {
+      "root_cause": "权限清理逻辑使用了错误的特性开关版本（V1 vs V2），导致启用 V2 时产生残留数据。",
+      "category": "逻辑缺陷"
+    },
+    "keycloak6": {
+      "root_cause": "管理权限检查方法 `canManage` 错误地校验了 VIEW 权限而非 MANAGE 权限，导致越权访问。",
+      "category": "安全漏洞"
+    },
+    "keycloak7": {
+      "root_cause": "立陶宛语翻译文件中错误地包含了意大利语文本。",
+      "category": "静态缺陷"
+    },
+    "keycloak8": {
+      "root_cause": "构造函数中的空值检查错误地校验了 `grantType` 两次，而漏掉了对 `rawTokenId` 的校验。",
+      "category": "逻辑缺陷"
+    },
+    "keycloak9": {
+      "root_cause": "将 JSON 数据反序列化为原始 List 类型而未指定泛型参数，导致潜在的类型转换异常。",
+      "category": "逻辑缺陷"
+    },
+    "keycloak10": {
+      "root_cause": "在使用 Supplier 获取对象后未进行空值检查即调用方法，导致空指针异常。",
+      "category": "逻辑缺陷"
+    }
+  }

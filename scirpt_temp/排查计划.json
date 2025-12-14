@@ -1,0 +1,702 @@
+{
+    "sentry1": {
+        "root_cause": "代码尝试导入项目中不存在的 OptimizedCursorPaginator 类，将导致 ImportError。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "Symbol Index",
+                "action": "查询 `sentry.api.paginator` 模块中是否存在 `OptimizedCursorPaginator` 类的定义。"
+            },
+            "Step2": {
+                "toolname": "RepoMap",
+                "action": "检查 `sentry/api/paginator.py` 文件的结构摘要，确认该文件中定义的所有类名，验证是否存在拼写错误或遗漏。"
+            }
+        }
+    },
+    "sentry2": {
+        "root_cause": "分页器向不支持负索引切片的 Django QuerySet 传递了负偏移量，导致运行时错误。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "解析 `src/sentry/api/paginator.py` 文件，定位到 `OptimizedCursorPaginator.get_result` 方法中对 `queryset` 进行切片操作的代码行 `queryset[start_offset:stop]`。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "跟踪 `start_offset` 变量的数据流，验证在 `enable_advanced_features` 为真且 `cursor.offset < 0` 的路径下，`start_offset` 是否会被赋值为负数并传递给 QuerySet 切片。"
+            }
+        }
+    },
+    "sentry3": {
+        "root_cause": "使用真值判断检查浮点数采样率，导致合法的 0.0 采样率被错误地视为 False。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `src/sentry/api/helpers/error_upsampling.py` 中定位 `_set_sample_rate_from_error_sampling` 函数内的条件判断 `if client_sample_rate:`。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `client_sample_rate` 的来源（`normalized_data.get(...)`），确认其类型可能为 float，并判断 `0.0` 值在此布尔上下文中会导致逻辑错误（跳过赋值）。"
+            }
+        }
+    },
+    "sentry4": {
+        "root_cause": "在访问集成对象的 metadata 时未检查 sender 键是否存在，导致旧数据触发 KeyError。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `src/sentry/integrations/github/integration.py` 中定位到访问 `integration.metadata[\"sender\"][\"login\"]` 的代码行。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "检查在访问 `metadata[\"sender\"]` 之前，是否存在对 `sender` 键是否存在的检查或 `try-except` 块保护。"
+            }
+        }
+    },
+    "sentry5": {
+        "root_cause": "从 validated_data 字典中获取数据时使用了错误的键名 detector_type 而非 type。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `update` 方法中找到 `validated_data.get(\"detector_type\", ...)` 的调用。"
+            },
+            "Step2": {
+                "toolname": "Embedding Index",
+                "action": "搜索 `validated_data` 的上下文或上游验证器定义，确认期望的键名是 `type` 还是 `detector_type`，以及 `detector_type` 是否曾被定义过。"
+            }
+        }
+    },
+    "sentry6": {
+        "root_cause": "埋点代码中对同一个标签值使用了不一致的键名（shard 与 shards），影响监控数据聚合。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "提取 `src/sentry/spans/consumers/process/flusher.py` 中所有 `metrics.timer` 和 `metrics.timing` 的调用，并解析其 `tags` 参数。"
+            },
+            "Step2": {
+                "toolname": "Symbol Index",
+                "action": "比对同一上下文中使用的 tag key，检测是否存在 `shard` 和 `shards` 混用的情况。"
+            }
+        }
+    },
+    "sentry7": {
+        "root_cause": "Dataclass 的字段默认值使用了函数调用 timezone.now()，导致所有实例共享类定义时的固定时间戳。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "扫描 `src/sentry/integrations/services/assignment_source.py` 中的 `AssignmentSource` 类定义。"
+            },
+            "Step2": {
+                "toolname": "Symbol Index",
+                "action": "检查 `queued` 字段的默认值赋值，确认是否直接调用了 `timezone.now()` 而非使用 `field(default_factory=...)`。"
+            }
+        }
+    },
+    "sentry8": {
+        "root_cause": "构建上下文时引用了原始对象属性而非处理后的局部变量，导致配置转换逻辑失效。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位 `get_monitor_environment_context` 函数，识别局部变量 `config` 的定义和修改位置。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "追踪函数的返回值构建过程，检查返回字典中的 `config` 键引用的是修改后的局部变量 `config` 还是原始的 `monitor_environment.monitor.config`。"
+            }
+        }
+    },
+    "sentry9": {
+        "root_cause": "代码尝试捕获标准库 queue 模块中不存在的 ShutDown 异常，将导致运行时 AttributeError。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "Symbol Index",
+                "action": "查询 Python 标准库 `queue` 模块的导出符号，确认是否存在 `ShutDown` 异常类。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "定位 `src/sentry/remote_subscriptions/consumers/queue_consumer.py` 中的 `try-except` 块，验证捕获的异常类型是否为 `queue.ShutDown`。"
+            }
+        }
+    },
+    "sentry10": {
+        "root_cause": "子类继承了抽象基类但未实现任何必须的抽象方法，实例化时将引发 TypeError。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "Symbol Index",
+                "action": "查阅 `StatefulDetectorHandler` 基类的定义，识别所有标记为抽象的方法（如 `counter_names`, `get_dedupe_value` 等）。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "分析 `MetricAlertDetectorHandler` 类的定义，检查其是否实现了上述所有抽象方法，或者类体中是否仅包含 `pass`。"
+            }
+        }
+    },
+    "cal.com1": {
+        "root_cause": "在 forEach 循环中使用 async 回调导致 Promise 未被等待，产生竞态条件和未处理的异常。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "扫描 diff 文件，查找 `forEach` 方法调用，并检查其回调函数是否标记为 `async`。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "在 `forEach` 回调内部，确认是否存在 `await` 表达式，并验证这些异步操作是否在主控制流中被正确等待（即检查是否使用了 `Promise.all` + `map` 或 `for...of`）。"
+            }
+        }
+    },
+    "cal.com2": {
+        "root_cause": "在 API 响应中明文返回备用码且验证时使用非恒定时间比较，存在敏感信息泄露和时序攻击风险。",
+        "category": "安全漏洞",
+        "plan": {
+            "Step1": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `handler` 函数的数据流，追踪 `backupCodes` 变量是否直接包含在返回的 JSON 对象中。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "定位验证备份码的代码段，检查是否使用了 `indexOf` 或普通字符串比较操作符，而非恒定时间比较函数。"
+            }
+        }
+    },
+    "cal.com3": {
+        "root_cause": "在未检查数组长度的情况下直接解构访问数组元素，当数组为空时导致属性读取错误。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位 `const [mainHostDestinationCalendar] = evt.destinationCalendar ?? [];` 这一行解构赋值。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "追踪 `mainHostDestinationCalendar` 变量的使用，检查在访问其属性（如 `.integration`）之前是否有非空检查。"
+            }
+        }
+    },
+    "cal.com4": {
+        "root_cause": "将授权和过滤条件重构为拼接的原始 SQL 片段，增加了 SQL 注入风险且破坏了类型安全。",
+        "category": "安全漏洞",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "查找所有使用 `Prisma.sql` 构建查询片段的地方。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `Prisma.sql` 模板字符串中的插值变量来源，确认是否存在直接拼接 SQL 字符串或不安全的条件组合（如未处理 `NOTHING_CONDITION` 导致逻辑错误）。"
+            }
+        }
+    },
+    "cal.com5": {
+        "root_cause": "在循环中调用异步删除函数未进行 await，且 immediateDelete 模式下未清理数据库记录。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `bookingToReschedule.workflowReminders.forEach` 循环中，检查 `deleteScheduledEmailReminder` 调用前是否缺失 `await`。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `deleteScheduledEmailReminder` 函数的控制流，检查当 `immediateDelete` 为 true 时，是否存在执行数据库删除（`prisma.workflowReminder.delete`）的路径。"
+            }
+        }
+    },
+    "cal.com6": {
+        "root_cause": "时间范围计算错误地使用了起始时间变量来计算结束时间，导致可用性检查逻辑失效。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位计算 `end` 变量的代码行 `const end = slotStartTime.hour() * 60 + slotStartTime.minute();`。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `end` 变量的依赖，确认其是否错误地依赖了 `slotStartTime` 而非上下文中存在的 `slotEndTime`。"
+            }
+        }
+    },
+    "cal.com7": {
+        "root_cause": "使用普通的字符串比较操作符验证 Webhook 密钥，易受时序攻击影响。",
+        "category": "安全漏洞",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位 `apps/web/pages/api/webhook/app-credential.ts` 中验证 `req.headers[...]` 与 `process.env.CALCOM_WEBHOOK_SECRET` 的代码。"
+            },
+            "Step2": {
+                "toolname": "Symbol Index",
+                "action": "检查比较操作符是否为 `!==` 或 `===`，确认未使用 `crypto.timingSafeEqual` 等安全比较方法。"
+            }
+        }
+    },
+    "cal.com8": {
+        "root_cause": "删除语句中的 OR 条件嵌套错误，导致重试次数超过限制的非 SMS 类型的提醒也被意外删除。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "解析 `prisma.workflowReminder.deleteMany` 的 `where` 参数结构。"
+            },
+            "Step2": {
+                "toolname": "RepoMap",
+                "action": "验证 `OR` 数组中的两个条件：`method: SMS` 和 `retryCount: { gt: 1 }` 是否为平级关系，确认这将导致删除所有 retryCount > 1 的记录，无论 method 为何。"
+            }
+        }
+    },
+    "cal.com9": {
+        "root_cause": "黑名单检查时仅将黑名单转换为小写而未转换用户输入，导致大小写绕过漏洞。",
+        "category": "安全漏洞",
+        "plan": {
+            "Step1": {
+                "toolname": "Lite-CPG",
+                "action": "追踪 `guests` 输入数组到黑名单检查逻辑 `!blacklistedGuestEmails.includes(guest)` 的数据流。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查在调用 `includes` 之前，`guest` 变量是否调用了 `.toLowerCase()` 方法进行规范化。"
+            }
+        }
+    },
+    "cal.com10": {
+        "root_cause": "调用 updateMany 时传递了空对象，Prisma 优化机制跳过了更新操作导致 updatedAt 时间戳未刷新。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位 `SelectedCalendarRepository.updateManyByCredentialId` 的调用点。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查传递给该方法的第二个参数是否为字面量 `{}`，并确认该方法内部是否依赖 Prisma 的 `@updatedAt` 自动更新机制（该机制在无数据变更时不会触发）。"
+            }
+        }
+    },
+    "discourse1": {
+        "root_cause": "方法重定义使用了不同的参数签名，覆盖了原有的方法定义导致旧调用方式报错。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "Symbol Index",
+                "action": "列出 `app/models/optimized_image.rb` 中 `OptimizedImage` 类的所有单例方法定义。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查是否存在两个名为 `downsize` 的 `def self.downsize` 定义，且后一个定义的参数列表与前一个不兼容（覆盖）。"
+            }
+        }
+    },
+    "discourse2": {
+        "root_cause": "未对 current_user 和查询结果进行空值检查直接访问属性，导致匿名访问或数据缺失时崩溃。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "Lite-CPG",
+                "action": "追踪 `unsubscribe` 方法中的 `current_user` 使用，检查是否在访问 `.id` 前判空。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "追踪 `TopicUser.find_by(...)` 的返回值 `tu`，检查是否在访问 `tu.notification_level` 或调用 `tu.save!` 前进行了非空检查。"
+            }
+        }
+    },
+    "discourse3": {
+        "root_cause": "查询方法 should_block? 中包含了修改数据库状态（保存记录）的副作用，违反了读写分离原则。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "解析 `app/models/blocked_email.rb` 中的 `should_block?` 类方法。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "在方法体中查找是否存在 `save`, `update`, `create` 等 ActiveRecord 写操作调用。"
+            }
+        }
+    },
+    "discourse4": {
+        "root_cause": "使用 open-uri 的 open 方法直接处理用户输入的 URL，存在服务端请求伪造 (SSRF) 漏洞。",
+        "category": "安全漏洞",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `app/jobs/scheduled/poll_feed.rb` 和 `app/models/topic_embed.rb` 中查找 `open(...)` 的调用。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "追踪 `open` 函数参数的来源（如 `SiteSetting.feed_polling_url` 或用户传入的 `url`），确认是否缺乏 SSRF 防护（如白名单验证或使用安全的 HTTP 客户端）。"
+            }
+        }
+    },
+    "discourse5": {
+        "root_cause": "在 Flexbox 容器的子元素上混合使用了 float 属性，导致布局渲染异常。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "RepoMap",
+                "action": "在 `app/assets/stylesheets/common/base/header.scss` 中确认 `.contents` 类是否应用了 flexbox mixin。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查 `.contents` 的子元素选择器（如 `.login-button`）的样式规则，确认是否仍然包含 `float: left` 声明。"
+            }
+        }
+    },
+    "discourse6": {
+        "root_cause": "使用 << 操作符直接修改字符串字面量，导致 FrozenError 或意外的副作用。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `app/serializers/user_serializer.rb` 中定位 `website_name` 方法。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查 `discourse_host.ends_with?` 参数中是否存在字符串字面量与 `<<` 操作符的组合 `\".\" << website_host`。"
+            }
+        }
+    },
+    "discourse7": {
+        "root_cause": "主题颜色转换函数错误地强制将浅色模式下的亮度设为 50%，破坏了原本的设计。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 SCSS 文件中查找 `dark-light-choose` 函数的调用。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查第一个参数（浅色模式颜色）的 `scale-color` 调用，确认 `$lightness` 参数是否被硬编码为 `50%`，而忽略了原始设计值（如 `30%`）。"
+            }
+        }
+    },
+    "discourse8": {
+        "root_cause": "在控制器初始化完成前异步加载数据，导致模板渲染时的竞态条件和数据缺失。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 JavaScript 代码中定位 `setupController` 方法。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `model.findMembers()` 的调用，确认它是否返回一个 Promise，以及该 Promise 是否被 `await` 或以其他方式同步，以防止在数据加载完成前继续执行控制器设置。"
+            }
+        }
+    },
+    "discourse9": {
+        "root_cause": "使用非线程安全的 ||= 操作符延迟初始化共享资源，多线程环境下存在竞态条件。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `lib/freedom_patches/translate_accelerator.rb` 中定位 `ensure_loaded!` 方法。"
+            },
+            "Step2": {
+                "toolname": "Symbol Index",
+                "action": "确认 `@loaded_locales` 是否为类实例变量或全局变量，并结合 `||=` 操作符判断是否存在多线程并发访问时的竞态风险。"
+            }
+        }
+    },
+    "discourse10": {
+        "root_cause": "模型回调中的字符串替换操作未检查 host 属性是否为 nil，导致空指针异常。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `app/models/embeddable_host.rb` 中定位 `before_validation` 回调块。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "追踪 `self.host` 的使用，确认在调用 `sub!` 方法之前是否存在对 `self.host` 的非空检查。"
+            }
+        }
+    },
+    "grafana1": {
+        "root_cause": "设备数量检查和创建操作之间缺乏事务或锁机制，高并发下会导致设备数量突破限制。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `CreateOrUpdateDevice` 方法的控制流，识别“检查设备数量”（`CountDevices`）和“创建/更新设备”（`updateDevice` 或 insert）这两个操作。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "验证这两个操作是否包裹在同一个数据库事务中，或者是否有其他同步机制（如锁）保护，以防止并发下的竞态条件。"
+            }
+        }
+    },
+    "grafana2": {
+        "root_cause": "权限检查逻辑仅信任缓存的允许结果而忽略缓存的拒绝结果，导致已被撤销的权限仍可生效。",
+        "category": "安全漏洞",
+        "plan": {
+            "Step1": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `Check` 方法中对 `permDenialCache` 和 `cachedIdentityPermissions` 的处理逻辑。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查代码是否在缓存未命中（允许）或显式拒绝时正确返回，是否存在“缓存中无允许记录即回退查询数据库”的逻辑，从而绕过了缓存的拒绝记录。"
+            }
+        }
+    },
+    "grafana3": {
+        "root_cause": "中间件代码引用了未定义或未导入的端点常量，导致编译失败。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "Symbol Index",
+                "action": "在 `pkg/services/pluginsintegration/clientmiddleware` 包中查找 `endpointQueryData`, `endpointCallResource` 等常量的定义。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "确认 `ContextualLoggerMiddleware` 文件中是否导入了包含这些常量的包，或者这些常量是否在当前包中定义。"
+            }
+        }
+    },
+    "grafana4": {
+        "root_cause": "查询处理顺序错误导致模板变量被二次插值，存在注入风险且过滤逻辑失效。",
+        "category": "安全漏洞",
+        "plan": {
+            "Step1": {
+                "toolname": "Lite-CPG",
+                "action": "追踪 `runShardSplitQuery` 和 `runSplitQuery` 中的数据流操作链：`filter` -> `map`。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查是否先进行了 `filter(query => query.expr)` 检查，然后再执行 `applyTemplateVariables`。确认这会导致未插值的空变量绕过过滤器，以及后续可能的双重插值。"
+            }
+        }
+    },
+    "grafana5": {
+        "root_cause": "React 列表组件缺失 key 属性，导致渲染性能问题和控制台警告。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `public/app/features/alerting/unified/rule-list/FilterView.tsx` 中找到渲染列表的 `.map` 函数。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查 `.map` 返回的 JSX 元素 `<GrafanaRuleListItem>` 是否包含 `key` 属性。"
+            }
+        }
+    },
+    "grafana6": {
+        "root_cause": "错误处理逻辑中调用了错误的指标记录方法，导致存储层故障被错误归类为旧存储故障。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `pkg/apiserver/rest/dualwriter_mode3.go` 中定位 `Storage.Create` 或 `Storage.Update` 失败时的错误处理块。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查错误处理块中调用的指标记录方法是 `recordLegacyDuration` 还是 `recordStorageDuration`。"
+            }
+        }
+    },
+    "grafana7": {
+        "root_cause": "将常规的数据清理操作日志级别设为 Error，导致正常运行时产生大量错误日志。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `pkg/services/annotations/annotationsimpl/xorm_store.go` 中查找 `r.log.Error` 的调用。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "分析该日志调用的上下文，确认其是否处于正常的清理循环中（如打印“Annotations to clean...”），而非异常处理分支。"
+            }
+        }
+    },
+    "grafana8": {
+        "root_cause": "双重检查锁定模式实现不完整，获取写锁后未再次检查缓存状态，导致重复加载资源。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `GetWebAssets` 函数的控制流，关注 `entryPointAssetsCacheMu.Lock()` 之后的代码。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "验证在获取写锁之后，是否缺失了对 `entryPointAssetsCache` 非空的再次检查（Double-Checked Locking 的关键步骤）。"
+            }
+        }
+    },
+    "grafana9": {
+        "root_cause": "函数逻辑错误，无论特性开关状态如何均无条件返回 false，导致功能无法启用。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `enableSqlExpressions` 函数的控制流图 (CFG)。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查函数体中的 `if` 分支和最后的 `return` 语句，确认是否所有路径最终都返回了 `false`。"
+            }
+        }
+    },
+    "grafana10": {
+        "root_cause": "锁的保护范围被缩小至仅包含缓存赋值，导致高开销的索引构建过程在并发下被重复执行。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位 `pkg/storage/unified/search/bleve.go` 中的 `BuildIndex` 方法。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "检查 `b.cacheMu.Lock()` 的作用范围，确认它是否仅包裹了 `b.cache[key] = idx` 赋值语句，而未包含耗时的 `NewIndex` 构建过程，导致竞态条件。"
+            }
+        }
+    },
+    "keycloak1": {
+        "root_cause": "调用 isConditionalPasskeysEnabled 方法时遗漏了必须的 UserModel 参数，导致编译错误。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "Symbol Index",
+                "action": "查找 `isConditionalPasskeysEnabled` 方法的定义，确认其参数列表（是否需要 `UserModel`）。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查 `UsernameForm` 类中对 `isConditionalPasskeysEnabled()` 的调用，确认参数列表是否为空。"
+            }
+        }
+    },
+    "keycloak2": {
+        "root_cause": "在提供者实现中调用了自身接口而非代理对象，导致无限递归和栈溢出。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位 `InfinispanIdentityProviderStorageProvider.getForLogin` 方法。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "检查循环中的调用 `session.identityProviders().getById(id)`，确认 `session.identityProviders()` 是否会返回当前 Provider 实例本身，从而导致递归调用。"
+            }
+        }
+    },
+    "keycloak3": {
+        "root_cause": "加密提供者方法错误地返回了默认的 KeyStore 提供者而非预期的 BouncyCastle 提供者。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `AuthzClientCryptoProvider` 类中定位 `getBouncyCastleProvider` 方法。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "分析 `KeyStore.getInstance(KeyStore.getDefaultType()).getProvider()` 返回的对象类型，确认它通常是 JDK 默认提供者而非 BouncyCastle。"
+            }
+        }
+    },
+    "keycloak4": {
+        "root_cause": "使用了错误的方法来处理进程退出码。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 Diff 涉及的文件中查找 `System.exit` 或类似的退出调用。"
+            },
+            "Step2": {
+                "toolname": "Symbol Index",
+                "action": "检查是否存在特定的退出码处理工具类或方法被错误使用（注：根据题目描述 diff 可能缺失，此步骤为防御性检查）。"
+            }
+        }
+    },
+    "keycloak5": {
+        "root_cause": "权限清理逻辑使用了错误的特性开关版本（V1 vs V2），导致启用 V2 时产生残留数据。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "在 `AdminPermissions` 类中定位 `onEvent` 方法中的特性开关检查。"
+            },
+            "Step2": {
+                "toolname": "Symbol Index",
+                "action": "比对 `Profile.Feature.ADMIN_FINE_GRAINED_AUTHZ` (V1) 和其他地方使用的 V2 开关，确认此处是否遗漏了 V2 的检查。"
+            }
+        }
+    },
+    "keycloak6": {
+        "root_cause": "管理权限检查方法 canManage 错误地校验了 VIEW 权限而非 MANAGE 权限，导致越权访问。",
+        "category": "安全漏洞",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位 `GroupPermissionsV2` 类中的 `canManage` 方法。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "检查 `hasPermission` 调用的参数，确认传入的是 `AdminPermissionsSchema.VIEW` 还是 `AdminPermissionsSchema.MANAGE`。"
+            }
+        }
+    },
+    "keycloak7": {
+        "root_cause": "立陶宛语翻译文件中错误地包含了意大利语文本。",
+        "category": "静态缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "RepoMap",
+                "action": "定位 `messages_lt.properties` 文件。"
+            },
+            "Step2": {
+                "toolname": "Embedding Index",
+                "action": "使用文本搜索或向量检索，查找文件中是否包含非立陶宛语的特征词汇（如意大利语 'Installa'）。"
+            }
+        }
+    },
+    "keycloak8": {
+        "root_cause": "构造函数中的空值检查错误地校验了 grantType 两次，而漏掉了对 rawTokenId 的校验。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位 `AccessTokenContext` 构造函数。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查 `Objects.requireNonNull` 的调用序列，确认是否存在对 `grantType` 的重复检查，同时观察报错信息是否指向 `rawTokenId`，从而确认 `rawTokenId` 未被实际检查。"
+            }
+        }
+    },
+    "keycloak9": {
+        "root_cause": "将 JSON 数据反序列化为原始 List 类型而未指定泛型参数，导致潜在的类型转换异常。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位 `BackwardsCompatibilityUserStorage.java` 中 `JsonSerialization.readValue` 的调用。"
+            },
+            "Step2": {
+                "toolname": "AST Tree",
+                "action": "检查第二个参数是否为 `List.class`（原始类型），而未指定具体的泛型类型（如 `new TypeReference<List<String>>(){}`）。"
+            }
+        }
+    },
+    "keycloak10": {
+        "root_cause": "在使用 Supplier 获取对象后未进行空值检查即调用方法，导致空指针异常。",
+        "category": "逻辑缺陷",
+        "plan": {
+            "Step1": {
+                "toolname": "AST Tree",
+                "action": "定位 `GroupAdapter` 类中的 `getSubGroupsStream` 方法。"
+            },
+            "Step2": {
+                "toolname": "Lite-CPG",
+                "action": "追踪 `modelSupplier.get()` 的返回值，检查是否直接链式调用了 `.getSubGroupsStream(...)` 而没有进行 null 检查。"
+            }
+        }
+    }
+}

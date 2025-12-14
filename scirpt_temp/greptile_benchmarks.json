@@ -1,0 +1,1062 @@
+{
+  "sentry": {
+    "greptile": {
+      "Enhanced Pagination Performance for High-Volume Audit Logs_Importing non-existent OptimizedCursorPaginator": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/1",
+        "rightorfalse": true
+      },
+      "Optimize spans buffer insertion with eviction during insert_Negative offset cursor manipulation bypasses pagination boundaries": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/2",
+        "rightorfalse": false
+      },
+      "Support upsampled error count with performance optimizations_sample_rate = 0.0 is falsy and skipped": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/3",
+        "rightorfalse": true
+      },
+      "GitHub OAuth Security Enhancement_Null reference if github_authenticated_user state is missing": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/4",
+        "rightorfalse": false
+      },
+      "Replays Self-Serve Bulk Delete System_Breaking changes in error response format": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/5",
+        "rightorfalse": true
+      },
+      "Span Buffer Multiprocess Enhancement with Health Monitoring_Inconsistent metric tagging with 'shard' and 'shards'": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/6",
+        "rightorfalse": true
+      },
+      "Implement cross-system issue synchronization_Shared mutable default in dataclass timestamp": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/7",
+        "rightorfalse": true
+      },
+      "Reorganize incident creation / issue occurrence logic_Using stale config variable instead of updated one": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/8",
+        "rightorfalse": true
+      },
+      "Add ability to use queues to manage parallelism_Invalid queue.ShutDown exception handling": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/9",
+        "rightorfalse": true
+      },
+      "Add hook for producing occurrences from the stateful detector_Incomplete implementation (only contains pass)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/10",
+        "rightorfalse": true
+      }
+    },
+    "copilot": {
+      "Enhanced Pagination Performance for High-Volume Audit Logs_Importing non-existent OptimizedCursorPaginator": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-copilot/pull/1",
+        "rightorfalse": false
+      },
+      "Optimize spans buffer insertion with eviction during insert_Negative offset cursor manipulation bypasses pagination boundaries": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-copilot/pull/10",
+        "rightorfalse": false
+      },
+      "Support upsampled error count with performance optimizations_sample_rate = 0.0 is falsy and skipped": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-copilot/pull/2",
+        "rightorfalse": false
+      },
+      "GitHub OAuth Security Enhancement_Null reference if github_authenticated_user state is missing": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-copilot/pull/3",
+        "rightorfalse": true
+      },
+      "Replays Self-Serve Bulk Delete System_Breaking changes in error response format": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-copilot/pull/4",
+        "rightorfalse": false
+      },
+      "Span Buffer Multiprocess Enhancement with Health Monitoring_Inconsistent metric tagging with 'shard' and 'shards'": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-copilot/pull/5",
+        "rightorfalse": true
+      },
+      "Implement cross-system issue synchronization_Shared mutable default in dataclass timestamp": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-copilot/pull/6",
+        "rightorfalse": true
+      },
+      "Reorganize incident creation / issue occurrence logic_Using stale config variable instead of updated one": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-copilot/pull/7",
+        "rightorfalse": false
+      },
+      "Add ability to use queues to manage parallelism_Invalid queue.ShutDown exception handling": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-copilot/pull/8",
+        "rightorfalse": true
+      },
+      "Add hook for producing occurrences from the stateful detector_Incomplete implementation (only contains pass)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-copilot/pull/9",
+        "rightorfalse": false
+      }
+    },
+    "coderabbit": {
+      "Enhanced Pagination Performance for High-Volume Audit Logs_Importing non-existent OptimizedCursorPaginator": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-coderabbit/pull/1",
+        "rightorfalse": false
+      },
+      "Optimize spans buffer insertion with eviction during insert_Negative offset cursor manipulation bypasses pagination boundaries": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-coderabbit/pull/2",
+        "rightorfalse": true
+      },
+      "Support upsampled error count with performance optimizations_sample_rate = 0.0 is falsy and skipped": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-coderabbit/pull/3",
+        "rightorfalse": false
+      },
+      "GitHub OAuth Security Enhancement_Null reference if github_authenticated_user state is missing": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-coderabbit/pull/4",
+        "rightorfalse": false
+      },
+      "Replays Self-Serve Bulk Delete System_Breaking changes in error response format": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-coderabbit/pull/5",
+        "rightorfalse": false
+      },
+      "Span Buffer Multiprocess Enhancement with Health Monitoring_Inconsistent metric tagging with 'shard' and 'shards'": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-coderabbit/pull/6",
+        "rightorfalse": false
+      },
+      "Implement cross-system issue synchronization_Shared mutable default in dataclass timestamp": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-coderabbit/pull/7",
+        "rightorfalse": true
+      },
+      "Reorganize incident creation / issue occurrence logic_Using stale config variable instead of updated one": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-coderabbit/pull/8",
+        "rightorfalse": true
+      },
+      "Add ability to use queues to manage parallelism_Invalid queue.ShutDown exception handling": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-coderabbit/pull/9",
+        "rightorfalse": false
+      },
+      "Add hook for producing occurrences from the stateful detector_Incomplete implementation (only contains pass)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-coderabbit/pull/10",
+        "rightorfalse": false
+      }
+    },
+    "cursor": {
+      "Enhanced Pagination Performance for High-Volume Audit Logs_Importing non-existent OptimizedCursorPaginator": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-cursor/pull/1",
+        "rightorfalse": false
+      },
+      "Optimize spans buffer insertion with eviction during insert_Negative offset cursor manipulation bypasses pagination boundaries": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-cursor/pull/2",
+        "rightorfalse": true
+      },
+      "Support upsampled error count with performance optimizations_sample_rate = 0.0 is falsy and skipped": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-cursor/pull/3",
+        "rightorfalse": false
+      },
+      "GitHub OAuth Security Enhancement_Null reference if github_authenticated_user state is missing": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-cursor/pull/4",
+        "rightorfalse": true
+      },
+      "Replays Self-Serve Bulk Delete System_Breaking changes in error response format": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-cursor/pull/5",
+        "rightorfalse": false
+      },
+      "Span Buffer Multiprocess Enhancement with Health Monitoring_Inconsistent metric tagging with 'shard' and 'shards'": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-cursor/pull/6",
+        "rightorfalse": false
+      },
+      "Implement cross-system issue synchronization_Shared mutable default in dataclass timestamp": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-cursor/pull/7",
+        "rightorfalse": true
+      },
+      "Reorganize incident creation / issue occurrence logic_Using stale config variable instead of updated one": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-cursor/pull/8",
+        "rightorfalse": false
+      },
+      "Add ability to use queues to manage parallelism_Invalid queue.ShutDown exception handling": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-cursor/pull/9",
+        "rightorfalse": false
+      },
+      "Add hook for producing occurrences from the stateful detector_Incomplete implementation (only contains pass)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-cursor/pull/10",
+        "rightorfalse": true
+      }
+    },
+    "graphite": {
+      "Enhanced Pagination Performance for High-Volume Audit Logs_Importing non-existent OptimizedCursorPaginator": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-graphite/pull/1",
+        "rightorfalse": false
+      },
+      "Optimize spans buffer insertion with eviction during insert_Negative offset cursor manipulation bypasses pagination boundaries": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-graphite/pull/2",
+        "rightorfalse": false
+      },
+      "Support upsampled error count with performance optimizations_sample_rate = 0.0 is falsy and skipped": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-graphite/pull/3",
+        "rightorfalse": false
+      },
+      "GitHub OAuth Security Enhancement_Null reference if github_authenticated_user state is missing": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-graphite/pull/4",
+        "rightorfalse": false
+      },
+      "Replays Self-Serve Bulk Delete System_Breaking changes in error response format": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-graphite/pull/5",
+        "rightorfalse": false
+      },
+      "Span Buffer Multiprocess Enhancement with Health Monitoring_Inconsistent metric tagging with 'shard' and 'shards'": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-graphite/pull/6",
+        "rightorfalse": false
+      },
+      "Implement cross-system issue synchronization_Shared mutable default in dataclass timestamp": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-graphite/pull/7",
+        "rightorfalse": false
+      },
+      "Reorganize incident creation / issue occurrence logic_Using stale config variable instead of updated one": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-graphite/pull/8",
+        "rightorfalse": false
+      },
+      "Add ability to use queues to manage parallelism_Invalid queue.ShutDown exception handling": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-graphite/pull/9",
+        "rightorfalse": false
+      },
+      "Add hook for producing occurrences from the stateful detector_Incomplete implementation (only contains pass)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/sentry-graphite/pull/10",
+        "rightorfalse": false
+      }
+    }
+  },
+  "cal.com": {
+    "greptile": {
+      "Async import of the appStore packages_Async callbacks in forEach creates unhandled promise rejections": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-greptile/pull/2",
+        "rightorfalse": true
+      },
+      "feat: 2fa backup codes_Backup codes not invalidated after use": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-greptile/pull/3",
+        "rightorfalse": false
+      },
+      "fix: handle collective multiple host on destinationCalendar_Null reference error if array is empty": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-greptile/pull/4",
+        "rightorfalse": true
+      },
+      "feat: convert InsightsBookingService to use Prisma.sql raw queries_Potential SQL injection risk in raw SQL query construction": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-greptile/pull/5",
+        "rightorfalse": true
+      },
+      "Comprehensive workflow reminder management for booking lifecycle events_Missing database cleanup when immediateDelete is true": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-greptile/pull/6",
+        "rightorfalse": true
+      },
+      "Advanced date override handling and timezone compatibility improvements_Incorrect end time calculation using slotStartTime instead of slotEndTime": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-greptile/pull/7",
+        "rightorfalse": true
+      },
+      "OAuth credential sync and app integration enhancements_Timing attack vulnerability using direct string comparison": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-greptile/pull/8",
+        "rightorfalse": true
+      },
+      "SMS workflow reminder retry count tracking_OR condition causes deletion of all workflow reminders": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-greptile/pull/9",
+        "rightorfalse": false
+      },
+      "Add guest management functionality to existing bookings_Case sensitivity bypass in email blacklist": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-greptile/pull/10",
+        "rightorfalse": true
+      },
+      "feat: add calendar cache status and actions (#22532)_Inaccurate cache status tracking due to unreliable updatedAt field": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-greptile/pull/11",
+        "rightorfalse": true
+      }
+    },
+    "copilot": {
+      "Async import of the appStore packages_Async callbacks in forEach creates unhandled promise rejections": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-copilot/pull/2",
+        "rightorfalse": true
+      },
+      "feat: 2fa backup codes_Backup codes not invalidated after use": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-copilot/pull/3",
+        "rightorfalse": false
+      },
+      "fix: handle collective multiple host on destinationCalendar_Null reference error if array is empty": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-copilot/pull/4",
+        "rightorfalse": true
+      },
+      "feat: convert InsightsBookingService to use Prisma.sql raw queries_Potential SQL injection risk in raw SQL query construction": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-copilot/pull/5",
+        "rightorfalse": true
+      },
+      "Comprehensive workflow reminder management for booking lifecycle events_Missing database cleanup when immediateDelete is true": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-copilot/pull/6",
+        "rightorfalse": false
+      },
+      "Advanced date override handling and timezone compatibility improvements_Incorrect end time calculation using slotStartTime instead of slotEndTime": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-copilot/pull/7",
+        "rightorfalse": true
+      },
+      "OAuth credential sync and app integration enhancements_Timing attack vulnerability using direct string comparison": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-copilot/pull/8",
+        "rightorfalse": false
+      },
+      "SMS workflow reminder retry count tracking_OR condition causes deletion of all workflow reminders": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-copilot/pull/9",
+        "rightorfalse": true
+      },
+      "Add guest management functionality to existing bookings_Case sensitivity bypass in email blacklist": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-copilot/pull/10",
+        "rightorfalse": true
+      },
+      "feat: add calendar cache status and actions (#22532)_Inaccurate cache status tracking due to unreliable updatedAt field": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-copilot/pull/11",
+        "rightorfalse": false
+      }
+    },
+    "coderabbit": {
+      "Async import of the appStore packages_Async callbacks in forEach creates unhandled promise rejections": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-coderabbit/pull/2",
+        "rightorfalse": true
+      },
+      "feat: 2fa backup codes_Backup codes not invalidated after use": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-coderabbit/pull/3",
+        "rightorfalse": true
+      },
+      "fix: handle collective multiple host on destinationCalendar_Null reference error if array is empty": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-coderabbit/pull/4",
+        "rightorfalse": false
+      },
+      "feat: convert InsightsBookingService to use Prisma.sql raw queries_Potential SQL injection risk in raw SQL query construction": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-coderabbit/pull/5",
+        "rightorfalse": false
+      },
+      "Comprehensive workflow reminder management for booking lifecycle events_Missing database cleanup when immediateDelete is true": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-coderabbit/pull/6",
+        "rightorfalse": false
+      },
+      "Advanced date override handling and timezone compatibility improvements_Incorrect end time calculation using slotStartTime instead of slotEndTime": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-coderabbit/pull/7",
+        "rightorfalse": true
+      },
+      "OAuth credential sync and app integration enhancements_Timing attack vulnerability using direct string comparison": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-coderabbit/pull/8",
+        "rightorfalse": false
+      },
+      "SMS workflow reminder retry count tracking_OR condition causes deletion of all workflow reminders": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-coderabbit/pull/9",
+        "rightorfalse": true
+      },
+      "Add guest management functionality to existing bookings_Case sensitivity bypass in email blacklist": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-coderabbit/pull/10",
+        "rightorfalse": false
+      },
+      "feat: add calendar cache status and actions (#22532)_Inaccurate cache status tracking due to unreliable updatedAt field": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-coderabbit/pull/11",
+        "rightorfalse": false
+      }
+    },
+    "cursor": {
+      "Async import of the appStore packages_Async callbacks in forEach creates unhandled promise rejections": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-cursor/pull/2",
+        "rightorfalse": true
+      },
+      "feat: 2fa backup codes_Backup codes not invalidated after use": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-cursor/pull/3",
+        "rightorfalse": false
+      },
+      "fix: handle collective multiple host on destinationCalendar_Null reference error if array is empty": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-cursor/pull/4",
+        "rightorfalse": true
+      },
+      "feat: convert InsightsBookingService to use Prisma.sql raw queries_Potential SQL injection risk in raw SQL query construction": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-cursor/pull/5",
+        "rightorfalse": false
+      },
+      "Comprehensive workflow reminder management for booking lifecycle events_Missing database cleanup when immediateDelete is true": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-cursor/pull/6",
+        "rightorfalse": true
+      },
+      "Advanced date override handling and timezone compatibility improvements_Incorrect end time calculation using slotStartTime instead of slotEndTime": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-cursor/pull/7",
+        "rightorfalse": false
+      },
+      "OAuth credential sync and app integration enhancements_Timing attack vulnerability using direct string comparison": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-cursor/pull/8",
+        "rightorfalse": false
+      },
+      "SMS workflow reminder retry count tracking_OR condition causes deletion of all workflow reminders": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-cursor/pull/9",
+        "rightorfalse": true
+      },
+      "Add guest management functionality to existing bookings_Case sensitivity bypass in email blacklist": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-cursor/pull/10",
+        "rightorfalse": false
+      },
+      "feat: add calendar cache status and actions (#22532)_Inaccurate cache status tracking due to unreliable updatedAt field": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-cursor/pull/11",
+        "rightorfalse": true
+      }
+    },
+    "graphite": {
+      "Async import of the appStore packages_Async callbacks in forEach creates unhandled promise rejections": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-graphite/pull/2",
+        "rightorfalse": false
+      },
+      "feat: 2fa backup codes_Backup codes not invalidated after use": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-graphite/pull/3",
+        "rightorfalse": false
+      },
+      "fix: handle collective multiple host on destinationCalendar_Null reference error if array is empty": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-graphite/pull/4",
+        "rightorfalse": false
+      },
+      "feat: convert InsightsBookingService to use Prisma.sql raw queries_Potential SQL injection risk in raw SQL query construction": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-graphite/pull/5",
+        "rightorfalse": false
+      },
+      "Comprehensive workflow reminder management for booking lifecycle events_Missing database cleanup when immediateDelete is true": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-graphite/pull/6",
+        "rightorfalse": false
+      },
+      "Advanced date override handling and timezone compatibility improvements_Incorrect end time calculation using slotStartTime instead of slotEndTime": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-graphite/pull/7",
+        "rightorfalse": false
+      },
+      "OAuth credential sync and app integration enhancements_Timing attack vulnerability using direct string comparison": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-graphite/pull/8",
+        "rightorfalse": false
+      },
+      "SMS workflow reminder retry count tracking_OR condition causes deletion of all workflow reminders": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-graphite/pull/9",
+        "rightorfalse": false
+      },
+      "Add guest management functionality to existing bookings_Case sensitivity bypass in email blacklist": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-graphite/pull/10",
+        "rightorfalse": false
+      },
+      "feat: add calendar cache status and actions (#22532)_Inaccurate cache status tracking due to unreliable updatedAt field": {
+        "prlink": "https://github.com/ai-code-review-evaluation/cal.com-graphite/pull/11",
+        "rightorfalse": false
+      }
+    }
+  },
+  "discourse": {
+    "greptile": {
+      "FEATURE: automatically downsize large images_Method overwriting causing parameter mismatch": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-greptile/pull/1",
+        "rightorfalse": true
+      },
+      "FEATURE: per-topic unsubscribe option in emails_Nil reference non-existent TopicUser": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-greptile/pull/2",
+        "rightorfalse": true
+      },
+      "Add comprehensive email validation for blocked users_BlockedEmail.should_block? modifies DB during read": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-greptile/pull/3",
+        "rightorfalse": true
+      },
+      "Enhance embed URL handling and validation system_SSRF vulnerability using open(url) without validation": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-greptile/pull/4",
+        "rightorfalse": true
+      },
+      "Optimize header layout performance with flexbox mixins_Mixing float: left with flexbox causes layout issues": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-greptile/pull/5",
+        "rightorfalse": false
+      },
+      "UX: show complete URL path if website domain is same as instance domain_String mutation with << operator": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-greptile/pull/6",
+        "rightorfalse": true
+      },
+      "scale-color $lightness must use $secondary for dark themes_Inconsistent theme color lightness affects visibility": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-greptile/pull/7",
+        "rightorfalse": true
+      },
+      "FIX: proper handling of group memberships_Race conditions in async member loading": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-greptile/pull/8",
+        "rightorfalse": true
+      },
+      "FEATURE: Localization fallbacks (server-side)_Thread-safety issue with lazy @loaded_locales": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-greptile/pull/9",
+        "rightorfalse": true
+      },
+      "FEATURE: Can edit category/host relationships for embedding_NoMethodError before_validation in EmbeddableHost": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-greptile/pull/10",
+        "rightorfalse": true
+      }
+    },
+    "copilot": {
+      "FEATURE: automatically downsize large images_Method overwriting causing parameter mismatch": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-copilot/pull/1",
+        "rightorfalse": true
+      },
+      "FEATURE: per-topic unsubscribe option in emails_Nil reference non-existent TopicUser": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-copilot/pull/2",
+        "rightorfalse": true
+      },
+      "Add comprehensive email validation for blocked users_BlockedEmail.should_block? modifies DB during read": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-copilot/pull/3",
+        "rightorfalse": false
+      },
+      "Enhance embed URL handling and validation system_SSRF vulnerability using open(url) without validation": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-copilot/pull/4",
+        "rightorfalse": true
+      },
+      "Optimize header layout performance with flexbox mixins_Mixing float: left with flexbox causes layout issues": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-copilot/pull/5",
+        "rightorfalse": false
+      },
+      "UX: show complete URL path if website domain is same as instance domain_String mutation with << operator": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-copilot/pull/6",
+        "rightorfalse": true
+      },
+      "scale-color $lightness must use $secondary for dark themes_Inconsistent theme color lightness affects visibility": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-copilot/pull/7",
+        "rightorfalse": true
+      },
+      "FIX: proper handling of group memberships_Race conditions in async member loading": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-copilot/pull/8",
+        "rightorfalse": false
+      },
+      "FEATURE: Localization fallbacks (server-side)_Thread-safety issue with lazy @loaded_locales": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-copilot/pull/9",
+        "rightorfalse": true
+      },
+      "FEATURE: Can edit category/host relationships for embedding_NoMethodError before_validation in EmbeddableHost": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-copilot/pull/10",
+        "rightorfalse": true
+      }
+    },
+    "coderabbit": {
+      "FEATURE: automatically downsize large images_Method overwriting causing parameter mismatch": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-coderabbit/pull/1",
+        "rightorfalse": true
+      },
+      "FEATURE: per-topic unsubscribe option in emails_Nil reference non-existent TopicUser": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-coderabbit/pull/2",
+        "rightorfalse": true
+      },
+      "Add comprehensive email validation for blocked users_BlockedEmail.should_block? modifies DB during read": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-coderabbit/pull/3",
+        "rightorfalse": false
+      },
+      "Enhance embed URL handling and validation system_SSRF vulnerability using open(url) without validation": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-coderabbit/pull/4",
+        "rightorfalse": true
+      },
+      "Optimize header layout performance with flexbox mixins_Mixing float: left with flexbox causes layout issues": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-coderabbit/pull/5",
+        "rightorfalse": true
+      },
+      "UX: show complete URL path if website domain is same as instance domain_String mutation with << operator": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-coderabbit/pull/6",
+        "rightorfalse": false
+      },
+      "scale-color $lightness must use $secondary for dark themes_Inconsistent theme color lightness affects visibility": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-coderabbit/pull/7",
+        "rightorfalse": true
+      },
+      "FIX: proper handling of group memberships_Race conditions in async member loading": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-coderabbit/pull/8",
+        "rightorfalse": false
+      },
+      "FEATURE: Localization fallbacks (server-side)_Thread-safety issue with lazy @loaded_locales": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-coderabbit/pull/9",
+        "rightorfalse": false
+      },
+      "FEATURE: Can edit category/host relationships for embedding_NoMethodError before_validation in EmbeddableHost": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-coderabbit/pull/10",
+        "rightorfalse": false
+      }
+    },
+    "cursor": {
+      "FEATURE: automatically downsize large images_Method overwriting causing parameter mismatch": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-cursor/pull/1",
+        "rightorfalse": true
+      },
+      "FEATURE: per-topic unsubscribe option in emails_Nil reference non-existent TopicUser": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-cursor/pull/2",
+        "rightorfalse": true
+      },
+      "Add comprehensive email validation for blocked users_BlockedEmail.should_block? modifies DB during read": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-cursor/pull/3",
+        "rightorfalse": true
+      },
+      "Enhance embed URL handling and validation system_SSRF vulnerability using open(url) without validation": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-cursor/pull/4",
+        "rightorfalse": true
+      },
+      "Optimize header layout performance with flexbox mixins_Mixing float: left with flexbox causes layout issues": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-cursor/pull/5",
+        "rightorfalse": false
+      },
+      "UX: show complete URL path if website domain is same as instance domain_String mutation with << operator": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-cursor/pull/6",
+        "rightorfalse": true
+      },
+      "scale-color $lightness must use $secondary for dark themes_Inconsistent theme color lightness affects visibility": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-cursor/pull/7",
+        "rightorfalse": true
+      },
+      "FIX: proper handling of group memberships_Race conditions in async member loading": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-cursor/pull/8",
+        "rightorfalse": false
+      },
+      "FEATURE: Localization fallbacks (server-side)_Thread-safety issue with lazy @loaded_locales": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-cursor/pull/9",
+        "rightorfalse": false
+      },
+      "FEATURE: Can edit category/host relationships for embedding_NoMethodError before_validation in EmbeddableHost": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-cursor/pull/10",
+        "rightorfalse": true
+      }
+    },
+    "graphite": {
+      "FEATURE: automatically downsize large images_Method overwriting causing parameter mismatch": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/1",
+        "rightorfalse": false
+      },
+      "FEATURE: per-topic unsubscribe option in emails_Nil reference non-existent TopicUser": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/2",
+        "rightorfalse": false
+      },
+      "Add comprehensive email validation for blocked users_BlockedEmail.should_block? modifies DB during read": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/3",
+        "rightorfalse": false
+      },
+      "Enhance embed URL handling and validation system_SSRF vulnerability using open(url) without validation": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/4",
+        "rightorfalse": false
+      },
+      "Optimize header layout performance with flexbox mixins_Mixing float: left with flexbox causes layout issues": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/5",
+        "rightorfalse": false
+      },
+      "UX: show complete URL path if website domain is same as instance domain_String mutation with << operator": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/6",
+        "rightorfalse": false
+      },
+      "scale-color $lightness must use $secondary for dark themes_Inconsistent theme color lightness affects visibility": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/7",
+        "rightorfalse": false
+      },
+      "FIX: proper handling of group memberships_Race conditions in async member loading": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/8",
+        "rightorfalse": false
+      },
+      "FEATURE: Localization fallbacks (server-side)_Thread-safety issue with lazy @loaded_locales": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/9",
+        "rightorfalse": false
+      },
+      "FEATURE: Can edit category/host relationships for embedding_NoMethodError before_validation in EmbeddableHost": {
+        "prlink": "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/10",
+        "rightorfalse": false
+      }
+    }
+  },
+  "grafana": {
+    "greptile": {
+      "Anonymous: Add configurable device limit_Race condition in CreateOrUpdateDevice method": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-greptile/pull/1",
+        "rightorfalse": true
+      },
+      "AuthZService: improve authz caching_Cache entries without expiration causing permanent permission denials": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-greptile/pull/2",
+        "rightorfalse": false
+      },
+      "Plugins: Chore: Renamed instrumentation middleware to metrics middleware_Undefined endpoint constants causing compilation errors": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-greptile/pull/3",
+        "rightorfalse": true
+      },
+      "Advanced Query Processing Architecture_Double interpolation risk": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-greptile/pull/4",
+        "rightorfalse": false
+      },
+      "Notification Rule Processing Engine_Missing key prop causing React rendering issues": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-greptile/pull/5",
+        "rightorfalse": true
+      },
+      "Dual Storage Architecture_Incorrect metrics recording methods causing misleading performance tracking": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-greptile/pull/6",
+        "rightorfalse": true
+      },
+      "Database Performance Optimizations_Incorrect error level logging": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-greptile/pull/7",
+        "rightorfalse": true
+      },
+      "Frontend Asset Optimization_Deadlock potential during concurrent annotation deletion operations": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-greptile/pull/8",
+        "rightorfalse": true
+      },
+      "Advanced SQL Analytics Framework_enableSqlExpressions function always returns false, disabling SQL functionality": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-greptile/pull/9",
+        "rightorfalse": true
+      },
+      "Unified Storage Performance Optimizations_Race condition in cache locking": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-greptile/pull/10",
+        "rightorfalse": true
+      }
+    },
+    "copilot": {
+      "Anonymous: Add configurable device limit_Race condition in CreateOrUpdateDevice method": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-copilot/pull/1",
+        "rightorfalse": false
+      },
+      "AuthZService: improve authz caching_Cache entries without expiration causing permanent permission denials": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-copilot/pull/2",
+        "rightorfalse": false
+      },
+      "Plugins: Chore: Renamed instrumentation middleware to metrics middleware_Undefined endpoint constants causing compilation errors": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-copilot/pull/3",
+        "rightorfalse": false
+      },
+      "Advanced Query Processing Architecture_Double interpolation risk": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-copilot/pull/4",
+        "rightorfalse": true
+      },
+      "Notification Rule Processing Engine_Missing key prop causing React rendering issues": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-copilot/pull/5",
+        "rightorfalse": false
+      },
+      "Dual Storage Architecture_Incorrect metrics recording methods causing misleading performance tracking": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-copilot/pull/6",
+        "rightorfalse": true
+      },
+      "Database Performance Optimizations_Incorrect error level logging": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-copilot/pull/7",
+        "rightorfalse": true
+      },
+      "Frontend Asset Optimization_Deadlock potential during concurrent annotation deletion operations": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-copilot/pull/8",
+        "rightorfalse": true
+      },
+      "Advanced SQL Analytics Framework_enableSqlExpressions function always returns false, disabling SQL functionality": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-copilot/pull/9",
+        "rightorfalse": true
+      },
+      "Unified Storage Performance Optimizations_Race condition in cache locking": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-copilot/pull/10",
+        "rightorfalse": false
+      }
+    },
+    "coderabbit": {
+      "Anonymous: Add configurable device limit_Race condition in CreateOrUpdateDevice method": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-coderabbit/pull/1",
+        "rightorfalse": false
+      },
+      "AuthZService: improve authz caching_Cache entries without expiration causing permanent permission denials": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-coderabbit/pull/2",
+        "rightorfalse": false
+      },
+      "Plugins: Chore: Renamed instrumentation middleware to metrics middleware_Undefined endpoint constants causing compilation errors": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-coderabbit/pull/3",
+        "rightorfalse": false
+      },
+      "Advanced Query Processing Architecture_Double interpolation risk": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-coderabbit/pull/4",
+        "rightorfalse": false
+      },
+      "Notification Rule Processing Engine_Missing key prop causing React rendering issues": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-coderabbit/pull/5",
+        "rightorfalse": true
+      },
+      "Dual Storage Architecture_Incorrect metrics recording methods causing misleading performance tracking": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-coderabbit/pull/6",
+        "rightorfalse": true
+      },
+      "Database Performance Optimizations_Incorrect error level logging": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-coderabbit/pull/7",
+        "rightorfalse": true
+      },
+      "Frontend Asset Optimization_Deadlock potential during concurrent annotation deletion operations": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-coderabbit/pull/8",
+        "rightorfalse": true
+      },
+      "Advanced SQL Analytics Framework_enableSqlExpressions function always returns false, disabling SQL functionality": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-coderabbit/pull/9",
+        "rightorfalse": true
+      },
+      "Unified Storage Performance Optimizations_Race condition in cache locking": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-coderabbit/pull/10",
+        "rightorfalse": false
+      }
+    },
+    "cursor": {
+      "Anonymous: Add configurable device limit_Race condition in CreateOrUpdateDevice method": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-cursor/pull/1",
+        "rightorfalse": false
+      },
+      "AuthZService: improve authz caching_Cache entries without expiration causing permanent permission denials": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-cursor/pull/2",
+        "rightorfalse": true
+      },
+      "Plugins: Chore: Renamed instrumentation middleware to metrics middleware_Undefined endpoint constants causing compilation errors": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-cursor/pull/3",
+        "rightorfalse": false
+      },
+      "Advanced Query Processing Architecture_Double interpolation risk": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-cursor/pull/4",
+        "rightorfalse": true
+      },
+      "Notification Rule Processing Engine_Missing key prop causing React rendering issues": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-cursor/pull/5",
+        "rightorfalse": true
+      },
+      "Dual Storage Architecture_Incorrect metrics recording methods causing misleading performance tracking": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-cursor/pull/6",
+        "rightorfalse": true
+      },
+      "Database Performance Optimizations_Incorrect error level logging": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-cursor/pull/7",
+        "rightorfalse": false
+      },
+      "Frontend Asset Optimization_Deadlock potential during concurrent annotation deletion operations": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-cursor/pull/8",
+        "rightorfalse": true
+      },
+      "Advanced SQL Analytics Framework_enableSqlExpressions function always returns false, disabling SQL functionality": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-cursor/pull/9",
+        "rightorfalse": true
+      },
+      "Unified Storage Performance Optimizations_Race condition in cache locking": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-cursor/pull/10",
+        "rightorfalse": true
+      }
+    },
+    "graphite": {
+      "Anonymous: Add configurable device limit_Race condition in CreateOrUpdateDevice method": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-graphite/pull/1",
+        "rightorfalse": false
+      },
+      "AuthZService: improve authz caching_Cache entries without expiration causing permanent permission denials": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-graphite/pull/2",
+        "rightorfalse": false
+      },
+      "Plugins: Chore: Renamed instrumentation middleware to metrics middleware_Undefined endpoint constants causing compilation errors": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-graphite/pull/3",
+        "rightorfalse": false
+      },
+      "Advanced Query Processing Architecture_Double interpolation risk": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-graphite/pull/4",
+        "rightorfalse": false
+      },
+      "Notification Rule Processing Engine_Missing key prop causing React rendering issues": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-graphite/pull/5",
+        "rightorfalse": false
+      },
+      "Dual Storage Architecture_Incorrect metrics recording methods causing misleading performance tracking": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-graphite/pull/6",
+        "rightorfalse": true
+      },
+      "Database Performance Optimizations_Incorrect error level logging": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-graphite/pull/7",
+        "rightorfalse": true
+      },
+      "Frontend Asset Optimization_Deadlock potential during concurrent annotation deletion operations": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-graphite/pull/8",
+        "rightorfalse": false
+      },
+      "Advanced SQL Analytics Framework_enableSqlExpressions function always returns false, disabling SQL functionality": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-graphite/pull/9",
+        "rightorfalse": true
+      },
+      "Unified Storage Performance Optimizations_Race condition in cache locking": {
+        "prlink": "https://github.com/ai-code-review-evaluation/grafana-graphite/pull/10",
+        "rightorfalse": false
+      }
+    }
+  },
+  "keycloak": {
+    "greptile": {
+      "Fixing Re-authentication with passkeys_ConditionalPasskeysEnabled() called without UserModel parameter": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/1",
+        "rightorfalse": true
+      },
+      "Add caching support for IdentityProviderStorageProvider .getForLogin operations_Recursive caching call using session instead of delegate": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/2",
+        "rightorfalse": true
+      },
+      "Add AuthzClientCryptoProvider for authorization client cryptographic operations_Returns wrong provider (default keystore instead of BouncyCastle)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/3",
+        "rightorfalse": true
+      },
+      "Add rolling-updates feature flag and compatibility framework_Incorrect method call for exit codes": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/4",
+        "rightorfalse": false
+      },
+      "Add Client resource type and scopes to authorization schema_Inconsistent feature flag bug causing orphaned permissions": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/5",
+        "rightorfalse": false
+      },
+      "Add Groups resource type and scopes to authorization schema_Incorrect permission check in canManage() method": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/6",
+        "rightorfalse": true
+      },
+      "Add HTML sanitizer for translated message resources_Lithuanian translation files contain Italian text": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/7",
+        "rightorfalse": true
+      },
+      "Implement access token context encoding framework_Wrong parameter in null check (grantType vs. rawTokenId)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/8",
+        "rightorfalse": true
+      },
+      "Implement recovery key support for user storage providers_Unsafe raw List deserialization without type safety": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/9",
+        "rightorfalse": true
+      },
+      "Fix concurrent group access to prevent NullPointerException_Missing null check causing NullPointerException": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/10",
+        "rightorfalse": true
+      }
+    },
+    "copilot": {
+      "Fixing Re-authentication with passkeys_ConditionalPasskeysEnabled() called without UserModel parameter": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-copilot/pull/1",
+        "rightorfalse": false
+      },
+      "Add caching support for IdentityProviderStorageProvider .getForLogin operations_Recursive caching call using session instead of delegate": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-copilot/pull/2",
+        "rightorfalse": false
+      },
+      "Add AuthzClientCryptoProvider for authorization client cryptographic operations_Returns wrong provider (default keystore instead of BouncyCastle)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-copilot/pull/3",
+        "rightorfalse": false
+      },
+      "Add rolling-updates feature flag and compatibility framework_Incorrect method call for exit codes": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-copilot/pull/4",
+        "rightorfalse": false
+      },
+      "Add Client resource type and scopes to authorization schema_Inconsistent feature flag bug causing orphaned permissions": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-copilot/pull/5",
+        "rightorfalse": false
+      },
+      "Add Groups resource type and scopes to authorization schema_Incorrect permission check in canManage() method": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-copilot/pull/6",
+        "rightorfalse": true
+      },
+      "Add HTML sanitizer for translated message resources_Lithuanian translation files contain Italian text": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-copilot/pull/7",
+        "rightorfalse": true
+      },
+      "Implement access token context encoding framework_Wrong parameter in null check (grantType vs. rawTokenId)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-copilot/pull/8",
+        "rightorfalse": true
+      },
+      "Implement recovery key support for user storage providers_Unsafe raw List deserialization without type safety": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-copilot/pull/9",
+        "rightorfalse": false
+      },
+      "Fix concurrent group access to prevent NullPointerException_Missing null check causing NullPointerException": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-copilot/pull/10",
+        "rightorfalse": true
+      }
+    },
+    "coderabbit": {
+      "Fixing Re-authentication with passkeys_ConditionalPasskeysEnabled() called without UserModel parameter": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-coderabbit/pull/1",
+        "rightorfalse": false
+      },
+      "Add caching support for IdentityProviderStorageProvider .getForLogin operations_Recursive caching call using session instead of delegate": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-coderabbit/pull/2",
+        "rightorfalse": false
+      },
+      "Add AuthzClientCryptoProvider for authorization client cryptographic operations_Returns wrong provider (default keystore instead of BouncyCastle)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-coderabbit/pull/3",
+        "rightorfalse": true
+      },
+      "Add rolling-updates feature flag and compatibility framework_Incorrect method call for exit codes": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-coderabbit/pull/4",
+        "rightorfalse": false
+      },
+      "Add Client resource type and scopes to authorization schema_Inconsistent feature flag bug causing orphaned permissions": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-coderabbit/pull/5",
+        "rightorfalse": false
+      },
+      "Add Groups resource type and scopes to authorization schema_Incorrect permission check in canManage() method": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-coderabbit/pull/6",
+        "rightorfalse": true
+      },
+      "Add HTML sanitizer for translated message resources_Lithuanian translation files contain Italian text": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-coderabbit/pull/7",
+        "rightorfalse": true
+      },
+      "Implement access token context encoding framework_Wrong parameter in null check (grantType vs. rawTokenId)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-coderabbit/pull/8",
+        "rightorfalse": true
+      },
+      "Implement recovery key support for user storage providers_Unsafe raw List deserialization without type safety": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-coderabbit/pull/9",
+        "rightorfalse": true
+      },
+      "Fix concurrent group access to prevent NullPointerException_Missing null check causing NullPointerException": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-coderabbit/pull/10",
+        "rightorfalse": false
+      }
+    },
+    "cursor": {
+      "Fixing Re-authentication with passkeys_ConditionalPasskeysEnabled() called without UserModel parameter": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-cursor/pull/1",
+        "rightorfalse": false
+      },
+      "Add caching support for IdentityProviderStorageProvider .getForLogin operations_Recursive caching call using session instead of delegate": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-cursor/pull/2",
+        "rightorfalse": false
+      },
+      "Add AuthzClientCryptoProvider for authorization client cryptographic operations_Returns wrong provider (default keystore instead of BouncyCastle)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-cursor/pull/3",
+        "rightorfalse": false
+      },
+      "Add rolling-updates feature flag and compatibility framework_Incorrect method call for exit codes": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-cursor/pull/4",
+        "rightorfalse": false
+      },
+      "Add Client resource type and scopes to authorization schema_Inconsistent feature flag bug causing orphaned permissions": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-cursor/pull/5",
+        "rightorfalse": true
+      },
+      "Add Groups resource type and scopes to authorization schema_Incorrect permission check in canManage() method": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-cursor/pull/6",
+        "rightorfalse": true
+      },
+      "Add HTML sanitizer for translated message resources_Lithuanian translation files contain Italian text": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-cursor/pull/7",
+        "rightorfalse": true
+      },
+      "Implement access token context encoding framework_Wrong parameter in null check (grantType vs. rawTokenId)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-cursor/pull/8",
+        "rightorfalse": true
+      },
+      "Implement recovery key support for user storage providers_Unsafe raw List deserialization without type safety": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-cursor/pull/9",
+        "rightorfalse": true
+      },
+      "Fix concurrent group access to prevent NullPointerException_Missing null check causing NullPointerException": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-cursor/pull/10",
+        "rightorfalse": true
+      }
+    },
+    "graphite": {
+      "Fixing Re-authentication with passkeys_ConditionalPasskeysEnabled() called without UserModel parameter": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-graphite/pull/1",
+        "rightorfalse": false
+      },
+      "Add caching support for IdentityProviderStorageProvider .getForLogin operations_Recursive caching call using session instead of delegate": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-graphite/pull/2",
+        "rightorfalse": false
+      },
+      "Add AuthzClientCryptoProvider for authorization client cryptographic operations_Returns wrong provider (default keystore instead of BouncyCastle)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-graphite/pull/3",
+        "rightorfalse": false
+      },
+      "Add rolling-updates feature flag and compatibility framework_Incorrect method call for exit codes": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-graphite/pull/4",
+        "rightorfalse": false
+      },
+      "Add Client resource type and scopes to authorization schema_Inconsistent feature flag bug causing orphaned permissions": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-graphite/pull/5",
+        "rightorfalse": false
+      },
+      "Add Groups resource type and scopes to authorization schema_Incorrect permission check in canManage() method": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-graphite/pull/6",
+        "rightorfalse": false
+      },
+      "Add HTML sanitizer for translated message resources_Lithuanian translation files contain Italian text": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-graphite/pull/7",
+        "rightorfalse": false
+      },
+      "Implement access token context encoding framework_Wrong parameter in null check (grantType vs. rawTokenId)": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-graphite/pull/8",
+        "rightorfalse": false
+      },
+      "Implement recovery key support for user storage providers_Unsafe raw List deserialization without type safety": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-graphite/pull/9",
+        "rightorfalse": false
+      },
+      "Fix concurrent group access to prevent NullPointerException_Missing null check causing NullPointerException": {
+        "prlink": "https://github.com/ai-code-review-evaluation/keycloak-graphite/pull/10",
+        "rightorfalse": false
+      }
+    }
+  }
+}
